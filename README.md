@@ -9,6 +9,9 @@ Currently contributing to [GreedyBear](https://github.com/intelowlproject/Greedy
 
 ### Projects
 
+**[VigilCore](https://github.com/tanmayjoddar/vigilcore)**  
+Cross-platform Linux & Windows Server monitoring, patching, and DNS/DHCP/AD auditing suite with zero external agent dependencies. Uses a bounded `ThreadPoolExecutor` (`8` workers) to cut 20-check fleet probe latency by **74.88%** (**6,147.91 ms → 1,544.41 ms**, **3.98x** speedup) and a SQLite telemetry engine (`audit_snapshots` + `incidents`) that deduplicates recurring alerts (**0 duplicate `OPEN` rows**) and auto-resolves faults with **MTTR** tracking. Key design decision: unifying native **Bash** (`systemd`, `apt`/`dnf`, `dig`, `dhcpd.leases`) and **PowerShell** (`Get-HotFix`, `Resolve-DnsName`, DHCPv4, AD/CIM) under one threshold config and dry-run-safe patch pipeline, backed by a live `/api/status` dashboard, Prometheus `/metrics` exporter, incident SOPs, and **5 passing `pytest` tests** on GitHub Actions CI. Stack: Python 3.11 + Bash + PowerShell + SQLite + Prometheus + Docker + pytest.
+
 **[wa-agent](https://github.com/tanmayjoddar/waautomation)**  
 Multi-tenant AI automation engine running background reasoning pipelines over WhatsApp Cloud API with zero external queue dependencies. Uses PostgreSQL `FOR UPDATE SKIP LOCKED` for atomic worker claims, a 3-strike circuit breaker against retry storms, and deterministic post-checks that reject ungrounded prices or prompt leaks in code before dispatch. The key design decision: at-most-once delivery via pre-send `(job_id, part_index)` indexing, so crashes resume without re-running the LLM or duplicating customer messages. Hardened across 13 tables with 14 RLS policies, timing-safe HMAC auth, and 280 passing tests alongside a 27-case eval suite. Stack: TypeScript + PostgreSQL (Supabase) + Express + Zod + Vitest.
 
