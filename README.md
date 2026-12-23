@@ -9,6 +9,9 @@ Currently contributing to [GreedyBear](https://github.com/intelowlproject/Greedy
 
 ### Projects
 
+**[HookPrism](https://github.com/tanmayjoddar/hookprism)**  
+Real-time webhook inspector, replay engine, and chaos testing platform for debugging event-driven backends. Captures live payloads over Socket.IO, supports `edit-then-replay` with automatic header cleanup, and runs `dual-replay` across two targets at once (like Staging vs. Production) with side-by-side status, latency, header, and body diffs. The key design decision: isolating outbound replays behind DNS-level SSRF checks that block `127.0.0.1`, private, CGNAT, and link-local IPs alongside `10s` timeouts and rate limits. Includes configurable chaos mocking (delays, status codes, random failures) and constant-time HMAC SHA-256 verification for GitHub and Stripe signatures. Stack: React 18 + Express + Java + Socket.IO + PostgreSQL (Neon) + Cloudflare Workers + Docker.
+
 **[VigilCore](https://github.com/tanmayjoddar/vigilcore)**  
 Cross-platform Linux & Windows Server monitoring, patching, and DNS/DHCP/AD auditing suite with zero external agent dependencies. Uses a bounded `ThreadPoolExecutor` (`8` workers) to cut 20-check fleet probe latency by **74.88%** (**6,147.91 ms → 1,544.41 ms**, **3.98x** speedup) and a SQLite telemetry engine (`audit_snapshots` + `incidents`) that deduplicates recurring alerts (**0 duplicate `OPEN` rows**) and auto-resolves faults with **MTTR** tracking. Key design decision: unifying native **Bash** (`systemd`, `apt`/`dnf`, `dig`, `dhcpd.leases`) and **PowerShell** (`Get-HotFix`, `Resolve-DnsName`, DHCPv4, AD/CIM) under one threshold config and dry-run-safe patch pipeline, backed by a live `/api/status` dashboard, Prometheus `/metrics` exporter, incident SOPs, and **5 passing `pytest` tests** on GitHub Actions CI. Stack: Python 3.11 + Bash + PowerShell + SQLite + Prometheus + Docker + pytest.
 
